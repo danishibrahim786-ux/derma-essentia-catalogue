@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Derma Essentia | Product Catalogue</title>
+<style>
+:root{--green:#245d50;--ink:#1d2926;--muted:#6e7975;--line:#e6ece9;--bg:#f7f9f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:24px;text-align:center}.brand{font-weight:800;letter-spacing:.18em;color:var(--green);font-size:28px}.sub{font-size:11px;letter-spacing:.22em;color:var(--muted);margin-top:6px}
+main{max-width:1180px;margin:auto;padding:30px 20px 60px}h1{text-align:center}.lead{text-align:center;color:var(--muted)}
+.toolbar,.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px}input,select{padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:24px;padding:10px 16px;cursor:pointer}.tabs button.active,.details{background:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.photo{height:175px;background:#f0f4f1;display:grid;place-items:center;color:#81918a}.photo img{width:100%;height:100%;object-fit:contain}.info{padding:15px;display:grid;gap:8px}.cat{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--green);font-weight:bold}.name{font-weight:bold}.meta,.note{font-size:12px;color:var(--muted)}.details{border:0;border-radius:8px;padding:11px;cursor:pointer}
+.overlay{position:fixed;inset:0;background:#10251fc0;display:none;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.modal{background:#fff;border-radius:16px;max-width:700px;width:100%;max-height:90vh;overflow:auto;padding:24px}.close{float:right;border:0;border-radius:50%;padding:9px;cursor:pointer}.modal h3{color:var(--green)}.ingredients{line-height:1.7;white-space:pre-wrap}footer{text-align:center;padding:24px;color:var(--muted);font-size:11px}
+@media(max-width:560px){.toolbar{display:grid}input,select{width:100%}}
+</style></head>
+<body><header><div class="brand">DERMA ESSENTIA</div><div class="sub">PRODUCT CATALOGUE</div></header>
+<main><h1>Explore Our Products</h1><p class="lead">Browse products by category and view ingredient details.</p>
+<div class="toolbar"><input id="search" placeholder="Search products…"><select id="sort"><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></div>
+<nav class="tabs" id="tabs"></nav><div class="grid" id="grid"></div>
+<p class="note">Product images, MRPs, pack sizes and ingredient declarations should be checked against the latest official product packaging. Unverified details are clearly marked.</p></main>
+<div class="overlay" id="overlay"><section class="modal"><button class="close" id="close">✕</button><div id="modalbody"></div></section></div>
+<footer>DERMA ESSENTIA · PRODUCT INFORMATION CATALOGUE</footer>
+<script>
+const products=[
+{cat:"Sun Protection",name:"Ectosol Fluid Sunscreen SPF 50 PA++++",weight:"50 g",mrp:"To be updated",ingredients:"Please refer to the latest official product packaging for the complete ingredient declaration.",url:"https://dermaessentia.com/"},
+{cat:"Sun Protection",name:"Ectosol Tinted Sunscreen SPF 50",weight:"50 g",mrp:"To be updated",ingredients:"Please refer to the latest official product packaging for the complete ingredient declaration.",url:"https://dermaessentia.com/"},
+{cat:"Sun Protection",name:"Ectosun Gel Sunscreen SPF 50",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Sun Protection",name:"Ectosun Sunscreen Gel SPF 30",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Serums",name:"Aczeta Serum",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Serums",name:"Aczeta-S Serum",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Serums",name:"Ceramyd Serum",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Serums",name:"Niaseb Serum",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Serums",name:"Youth Q Serum",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Serums",name:"Trichoedge Serum",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Serums",name:"Butin-X Serum",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Moisturizers & Creams",name:"Aczeta Moisturizer",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Moisturizers & Creams",name:"Ceramyd Moisturizer",weight:"50 g",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Moisturizers & Creams",name:"Niaseb Moisturizer",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Moisturizers & Creams",name:"Youth Q Global Anti-Aging Cream",weight:"50 g",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Cleansers & Face Wash",name:"Aczeta Facewash",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Cleansers & Face Wash",name:"Youth Q Face Wash",weight:"100 ml",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Cleansers & Face Wash",name:"Niaseb Face Wash",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Cleansers & Face Wash",name:"HA Soft Foaming Face Wash",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Cleansers & Face Wash",name:"Ceramyd Cleanser",weight:"125 g / 200 g",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Hair Care",name:"Ketoclean Shampoo",weight:"To be verified",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Hair Care",name:"Trichoedge Shampoo",weight:"200 ml",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Body Care",name:"Salixa Body Wash",weight:"150 ml",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Body Care",name:"Butin Body Wash",weight:"200 g",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"},
+{cat:"Eye Care",name:"Eyelit Gel",weight:"20 g",mrp:"To be updated",ingredients:"Ingredient list not yet verified.",url:"https://dermaessentia.com/"}
+];
+let selected="All Products";const cats=["All Products",...new Set(products.map(p=>p.cat))],tabs=document.getElementById("tabs"),grid=document.getElementById("grid"),search=document.getElementById("search"),sort=document.getElementById("sort");
+function drawTabs(){tabs.innerHTML=cats.map(c=>'<button class="'+(selected===c?'active':'')+'" data-cat="'+c+'">'+c+'</button>').join("");tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{selected=b.dataset.cat;drawTabs();draw()})}
+function draw(){let list=products.filter(p=>(selected==="All Products"||p.cat===selected)&&p.name.toLowerCase().includes(search.value.toLowerCase()));list.sort((a,b)=>sort.value==="az"?a.name.localeCompare(b.name):b.name.localeCompare(a.name));grid.innerHTML=list.map(p=>'<article class="card"><div class="photo">Product image to be added</div><div class="info"><div class="cat">'+p.cat+'</div><div class="name">'+p.name+'</div><div class="meta">Net Weight: '+p.weight+'</div><b>MRP: '+p.mrp+'</b><button class="details" data-name="'+encodeURIComponent(p.name)+'">View Ingredients</button></div></article>').join("")||"No products found.";grid.querySelectorAll(".details").forEach(b=>b.onclick=()=>show(decodeURIComponent(b.dataset.name)))}
+function show(name){let p=products.find(x=>x.name===name);document.getElementById("modalbody").innerHTML='<div class="cat">'+p.cat+'</div><h2>'+p.name+'</h2><p>Net Weight: '+p.weight+'</p><p><b>MRP: '+p.mrp+'</b></p><h3>Ingredients</h3><div class="ingredients">'+p.ingredients+'</div><p><a href="'+p.url+'" target="_blank" rel="noopener">Official product website ↗</a></p>';document.getElementById("overlay").classList.add("show")}
+document.getElementById("close").onclick=()=>document.getElementById("overlay").classList.remove("show");document.getElementById("overlay").onclick=e=>{if(e.target.id==="overlay")e.currentTarget.classList.remove("show")};search.oninput=draw;sort.onchange=draw;drawTabs();draw();
+</script></body></html>
